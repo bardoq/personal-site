@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ profile.alias }} - {{ profile.name }}</title>
+  <meta name="author" content="{{ profile.name }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='img/avatar.ico') }}" type="image/vnd.microsoft.icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Righteous|Ubuntu+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" type="text/css">
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="container">
+    <div class="center">
+      <div class="row d-flex flex-wrap align-items-center">
+        <div class="col-md-5">
+          <img class="image img-fluid" src="{{ url_for('static', filename='img/' ~ profile.avatar) }}" alt="{{ profile.name }}">
+        </div>
+        <div class="col-md">
+          <p class="header1">{{ profile.name }}</p>
+          <p class="header3">{{ profile.alias }}</p>
+          <p class="header2">{{ profile.tagline }}</p>
+          {% for link in profile.links %}
+          <a class="link1" href="{{ link.url }}" data-toggle="tooltip" data-placement="bottom" title="{{ link.title }}"><i class="fab {{ link.icon }}"></i></a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
